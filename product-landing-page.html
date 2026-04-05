@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroFlow – AI Study Platform Landing Page</title>
+  <meta name="description" content="A modern landing page concept for NeuroFlow, an AI-powered learning platform created as a UI/UX design task deliverable." />
+  <meta property="og:title" content="NeuroFlow – Landing Page Concept" />
+  <meta property="og:description" content="Modern, clean, responsive landing page design for an AI learning platform." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2.4rem, 1.6rem + 3vw, 4.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #fdfcf9;
+      --color-surface-2: #f2f0ea;
+      --color-surface-offset: #ebe7df;
+      --color-border: #d9d4cb;
+      --color-text: #241f17;
+      --color-text-muted: #726c63;
+      --color-text-faint: #aaa49c;
+      --color-text-inverse: #f8f7f3;
+      --color-primary: #0c6b63;
+      --color-primary-hover: #09534d;
+      --color-blue: #2d6cdf;
+      --color-success: #417d2a;
+      --color-gold: #c88a1f;
+      --color-card-glow: rgba(12,107,99,0.08);
+      --shadow-sm: 0 8px 24px rgba(43, 37, 28, 0.06);
+      --shadow-md: 0 18px 48px rgba(43, 37, 28, 0.10);
+      --radius-sm: 0.5rem; --radius-md: 0.85rem; --radius-lg: 1.25rem; --radius-xl: 1.75rem; --radius-full: 9999px;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --font-display: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+      --content: 1180px;
+    }
+    [data-theme="dark"] {
+      --color-bg: #151412;
+      --color-surface: #1d1b18;
+      --color-surface-2: #26231f;
+      --color-surface-offset: #2d2925;
+      --color-border: #3a352f;
+      --color-text: #ece6de;
+      --color-text-muted: #b2aba2;
+      --color-text-faint: #80786e;
+      --color-text-inverse: #171512;
+      --color-primary: #5eb5ad;
+      --color-primary-hover: #7dcac3;
+      --color-blue: #7ca7ff;
+      --color-success: #8ec36d;
+      --color-gold: #f0b14e;
+      --color-card-glow: rgba(94,181,173,0.10);
+      --shadow-sm: 0 10px 24px rgba(0,0,0,0.18);
+      --shadow-md: 0 20px 48px rgba(0,0,0,0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top left, rgba(45,108,223,0.06), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(12,107,99,0.08), transparent 28%),
+        var(--color-bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; border: 0; background: none; cursor: pointer; }
+    .container { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; }
+    .section { padding: clamp(var(--space-12), 8vw, var(--space-24)) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.45rem 0.9rem; border-radius: var(--radius-full); background: var(--color-surface-2); border: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase; }
+    .section-heading { max-width: 38rem; margin-bottom: var(--space-10); }
+    .section-heading h2 { font: 800 var(--text-xl)/1.05 var(--font-display); margin: var(--space-3) 0; }
+    .section-heading p { color: var(--color-text-muted); }
+    .site-header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+    .brand { display: flex; align-items: center; gap: var(--space-3); font-weight: 700; }
+    .brand svg { width: 38px; height: 38px; color: var(--color-primary); }
+    .nav-links { display: flex; gap: var(--space-6); color: var(--color-text-muted); font-size: var(--text-sm); }
+    .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+    .theme-toggle, .ghost-btn {
+      min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 50px; padding: 0 1.2rem; border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--color-primary); color: var(--color-text-inverse); box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary { background: transparent; border: 1px solid var(--color-border); }
+    .hero { padding: clamp(var(--space-12), 10vw, 8rem) 0 var(--space-16); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(var(--space-8), 5vw, var(--space-16)); align-items: center; }
+    .hero-copy h1 { font: 800 var(--text-2xl)/0.95 var(--font-display); max-width: 10ch; letter-spacing: -.04em; }
+    .hero-copy p { color: var(--color-text-muted); max-width: 58ch; margin: var(--space-5) 0 var(--space-8); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8); }
+    .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+    .metric { padding: var(--space-4); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--color-surface) 84%, var(--color-card-glow)); border: 1px solid var(--color-border); }
+    .metric strong { display: block; font: 800 1.35rem/1 var(--font-display); margin-bottom: .35rem; }
+    .metric span { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .dashboard-card {
+      position: relative; padding: var(--space-5); border-radius: 1.8rem; background: var(--color-surface); border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .dashboard-card::after {
+      content: ""; position: absolute; inset: auto -10% -25% 45%; height: 220px;
+      background: radial-gradient(circle, rgba(12,107,99,0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .product-window {
+      border-radius: 1.2rem; background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 65%, white 35%), var(--color-surface));
+      border: 1px solid var(--color-border); padding: var(--space-4);
+    }
+    .window-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+    .dots { display: flex; gap: .35rem; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--color-border); }
+    .ui-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: var(--space-4); }
+    .panel, .mini-card, .feature-card, .benefit-card, .testimonial, .pricing-card, .cta-banner, .footer-grid {
+      border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-xl);
+    }
+    .panel { padding: var(--space-4); min-height: 310px; display: flex; flex-direction: column; gap: var(--space-4); }
+    .chart {
+      min-height: 170px; border-radius: var(--radius-lg); background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent),
+      var(--color-surface-2); position: relative; overflow: hidden;
+    }
+    .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .task-list { display: grid; gap: var(--space-3); }
+    .task-item { display: flex; justify-content: space-between; gap: var(--space-4); padding: .9rem 1rem; border-radius: var(--radius-lg); background: var(--color-surface-2); }
+    .task-item small { color: var(--color-text-muted); }
+    .mini-stack { display: grid; gap: var(--space-4); }
+    .mini-card { padding: var(--space-4); }
+    .progress { height: 10px; background: var(--color-surface-offset); border-radius: var(--radius-full); overflow: hidden; margin-top: var(--space-3); }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-primary), var(--color-blue)); }
+    .features-grid, .benefits-grid, .testimonials-grid, .pricing-grid, .footer-grid { display: grid; gap: var(--space-5); }
+    .features-grid { grid-template-columns: repeat(4, 1fr); }
+    .feature-card, .benefit-card, .testimonial, .pricing-card { padding: var(--space-6); box-shadow: var(--shadow-sm); }
+    .icon-box {
+      width: 52px; height: 52px; border-radius: 1rem; display: inline-grid; place-items: center;
+      background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); color: var(--color-primary); margin-bottom: var(--space-4);
+    }
+    .feature-card h3, .benefit-card h3, .pricing-card h3 { font-size: 1.2rem; margin-bottom: var(--space-2); }
+    .feature-card p, .benefit-card p, .testimonial p, .pricing-card li { color: var(--color-text-muted); }
+    .showcase-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-6); align-items: center; }
+    .showcase-stack { display: grid; gap: var(--space-4); }
+    .screen {
+      border-radius: 1.4rem; border: 1px solid var(--color-border); background: var(--color-surface);
+      padding: var(--space-4); box-shadow: var(--shadow-sm);
+    }
+    .screen-header { display: flex; justify-content: space-between; margin-bottom: var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+    .screen-body { display: grid; gap: var(--space-3); }
+    .course { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-2); display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+    .benefits-grid { grid-template-columns: repeat(4, 1fr); }
+    .benefit-card { background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 80%, var(--color-card-glow)), var(--color-surface)); }
+    .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+    .person { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+      color: var(--color-text-inverse); background: linear-gradient(135deg, var(--color-primary), var(--color-blue));
+    }
+    .pricing-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+    .pricing-card.featured { transform: translateY(-8px); border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border)); background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 8%, var(--color-surface)), var(--color-surface)); }
+    .price { font: 800 2.2rem/1 var(--font-display); margin: var(--space-4) 0; }
+    .pricing-card ul { list-style: none; display: grid; gap: var(--space-3); margin: var(--space-5) 0 var(--space-6); }
+    .pricing-card li::before { content: "✓"; color: var(--color-success); margin-right: .6rem; font-weight: 700; }
+    .cta-banner {
+      padding: clamp(var(--space-8), 5vw, var(--space-12)); display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--space-6); align-items: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)), color-mix(in srgb, var(--color-blue) 8%, var(--color-surface)));
+      box-shadow: var(--shadow-md);
+    }
+    .cta-banner h2 { font: 800 var(--text-xl)/1 var(--font-display); max-width: 12ch; }
+    .cta-banner p { color: var(--color-text-muted); margin-top: var(--space-3); }
+    footer { padding: var(--space-16) 0 var(--space-8); }
+    .footer-grid { padding: var(--space-8); grid-template-columns: 1.2fr .8fr .8fr .9fr; }
+    .footer-col h4 { margin-bottom: var(--space-4); }
+    .footer-col a, .footer-col p { display: block; color: var(--color-text-muted); margin-bottom: .75rem; font-size: var(--text-sm); }
+    .socials { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
+    .socials a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--color-border); background: var(--color-surface-2); }
+    .mobile-menu { display: none; }
+    @media (max-width: 960px) {
+      .hero-grid, .showcase-wrap, .cta-banner, .footer-grid, .features-grid, .benefits-grid, .testimonials-grid, .pricing-grid, .ui-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-menu { display: inline-flex; }
+      .hero-meta { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 1.2rem), var(--content)); }
+      .nav { min-height: 72px; }
+      .hero-copy h1 { max-width: 12ch; }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .panel { min-height: auto; }
+      .footer-grid { padding: var(--space-6); }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" style="position:absolute;left:-9999px;top:auto;">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#hero" aria-label="NeuroFlow home">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="5" y="5" width="38" height="38" rx="14" stroke="currentColor" stroke-width="3"></rect>
+          <path d="M16 30V18l8 8 8-8v12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>NeuroFlow</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#showcase">Preview</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="ghost-btn mobile-menu" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#pricing">Start Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI Learning Platform</span>
+          <h1>Study smarter. Learn with clarity.</h1>
+          <p>NeuroFlow is an AI-powered online learning platform that turns scattered study time into guided, focused progress. It helps students plan sessions, understand concepts faster, and track performance with clean, intuitive workflows.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#pricing">Try Free</a>
+            <a class="btn btn-secondary" href="#showcase">See Product Demo</a>
+          </div>
+          <div class="hero-meta">
+            <div class="metric"><strong>92%</strong><span>Users feel more confident before exams</span></div>
+            <div class="metric"><strong>4.9/5</strong><span>Average learner satisfaction rating</span></div>
+            <div class="metric"><strong>30 min</strong><span>Daily guided study routine recommendation</span></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card" aria-label="Product preview illustration">
+          <div class="product-window">
+            <div class="window-top">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <small style="color:var(--color-text-muted);">Dashboard Preview</small>
+            </div>
+            <div class="ui-grid">
+              <div class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+                  <div>
+                    <strong style="font-size:1.15rem;">Weekly Focus</strong>
+                    <p style="font-size:var(--text-sm);color:var(--color-text-muted);">AI-generated study roadmap</p>
+                  </div>
+                  <span class="eyebrow" style="padding:.3rem .7rem;">Live</span>
+                </div>
+                <div class="chart" aria-hidden="true">
+                  <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                    <path d="M0 140 C50 130, 65 110, 95 112 S155 125, 190 95 S260 55, 305 70 S360 90, 400 35" fill="none" stroke="var(--color-primary)" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M0 155 C70 140, 100 145, 145 115 S215 105, 255 90 S325 80, 400 78" fill="none" stroke="var(--color-blue)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+                  </svg>
+                </div>
+                <div class="task-list">
+                  <div class="task-item"><div><strong>Neural Networks</strong><small> 45 min deep session</small></div><span>82%</span></div>
+                  <div class="task-item"><div><strong>UI Case Study</strong><small> 20 min revision</small></div><span>68%</span></div>
+                  <div class="task-item"><div><strong>Aptitude Practice</strong><small> 15 quiz questions</small></div><span>91%</span></div>
+                </div>
+              </div>
+              <div class="mini-stack">
+                <div class="mini-card">
+                  <small style="color:var(--color-text-muted);">Consistency score</small>
+                  <div class="price" style="font-size:1.8rem;margin:.6rem 0;">87%</div>
+                  <div class="progress"><span style="width:87%"></span></div>
+                </div>
+                <div class="mini-card">
+                  <small style="color:var(--color-text-muted);">Today’s goal</small>
+                  <p style="margin-top:.6rem;font-weight:700;">Finish 2 modules & 1 mock test</p>
+                </div>
+                <div class="mini-card">
+                  <small style="color:var(--color-text-muted);">Smart reminder</small>
+                  <p style="margin-top:.6rem;">Best focus window: 7:00 PM – 8:30 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Features</span>
+          <h2>Everything learners need in one calm interface</h2>
+          <p>The layout stays clean and distraction-free while still showing enough detail for decision-making, progress tracking, and quick action.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+            </div>
+            <h3>AI Study Plans</h3>
+            <p>Automatically builds a study roadmap based on deadlines, difficulty, and available time.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h12M3 18h8"/></svg>
+            </div>
+            <h3>Quick Notes</h3>
+            <p>Capture summaries, doubts, and revision points without leaving the flow of learning.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 16l4-4 3 3 5-7"/></svg>
+            </div>
+            <h3>Performance Analytics</h3>
+            <p>See subject-wise growth, weak areas, and focus trends through readable visual summaries.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <h3>Smart Reminders</h3>
+            <p>Prompts the right session at the right time so students stay consistent without overload.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="showcase">
+      <div class="container showcase-wrap">
+        <div>
+          <span class="eyebrow">Product Preview</span>
+          <div class="section-heading" style="margin-bottom:0;">
+            <h2>Designed to feel simple from the first click</h2>
+            <p>The preview focuses on structure, content grouping, and visual clarity. Each card, screen, and CTA is placed to support quick scanning and low cognitive load.</p>
+          </div>
+        </div>
+        <div class="showcase-stack">
+          <div class="screen">
+            <div class="screen-header"><span>Course Dashboard</span><span>Semester 8</span></div>
+            <div class="screen-body">
+              <div class="course"><div><strong>Machine Learning Basics</strong><p style="font-size:var(--text-sm);color:var(--color-text-muted);">12 lessons • 3 pending quizzes</p></div><span class="eyebrow" style="padding:.3rem .6rem;">75% done</span></div>
+              <div class="course"><div><strong>Front-end Projects</strong><p style="font-size:var(--text-sm);color:var(--color-text-muted);">UI task submission in 2 days</p></div><span class="eyebrow" style="padding:.3rem .6rem;">Priority</span></div>
+              <div class="course"><div><strong>Aptitude & Reasoning</strong><p style="font-size:var(--text-sm);color:var(--color-text-muted);">Daily 20-question challenge</p></div><span class="eyebrow" style="padding:.3rem .6rem;">Streak 9</span></div>
+            </div>
+          </div>
+          <div class="screen" style="transform: translateX(5%);">
+            <div class="screen-header"><span>Session Assistant</span><span>Live Coach</span></div>
+            <div class="screen-body">
+              <div class="task-item"><div><strong>Concept explanation</strong><small>Break long topics into easy steps</small></div></div>
+              <div class="task-item"><div><strong>Practice generator</strong><small>Create MCQs based on your weak areas</small></div></div>
+              <div class="task-item"><div><strong>Revision mode</strong><small>Flash review before tests and interviews</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Benefits</span>
+          <h2>Why this product works for students and busy learners</h2>
+          <p>The benefits are positioned around real user outcomes, not just features. This makes the landing page more persuasive and more useful from a UX standpoint.</p>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <h3>Save time</h3>
+            <p>Reduces planning effort by generating study tasks and next-best actions automatically.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Boost productivity</h3>
+            <p>Turns scattered study habits into structured daily momentum with measurable progress.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Easy to use</h3>
+            <p>Simple dashboard patterns, readable typography, and clear visual hierarchy reduce friction.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Affordable growth</h3>
+            <p>Flexible pricing helps learners start small and upgrade only when their needs expand.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Social proof that builds trust quickly</h2>
+          <p>Short, believable reviews add credibility and balance the stronger marketing sections with relatable user voices.</p>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial">
+            <p>“I used to jump between YouTube, notes, and random PDFs. NeuroFlow made everything feel organized, and I finally followed a proper schedule.”</p>
+            <div class="person"><div class="avatar">RK</div><div><strong>Riya K</strong><br><span style="color:var(--color-text-muted);font-size:var(--text-sm);">Final-year student</span></div></div>
+          </article>
+          <article class="testimonial">
+            <p>“The dashboard is clean, and the reminder system feels helpful instead of annoying. I especially liked the weak-topic tracking.”</p>
+            <div class="person"><div class="avatar">AM</div><div><strong>Arun M</strong><br><span style="color:var(--color-text-muted);font-size:var(--text-sm);">Placement aspirant</span></div></div>
+          </article>
+          <article class="testimonial">
+            <p>“From a UX point of view, this feels modern and simple. The pricing and CTA areas are also very easy to understand.”</p>
+            <div class="person"><div class="avatar">SP</div><div><strong>Sneha P</strong><br><span style="color:var(--color-text-muted);font-size:var(--text-sm);">UI design learner</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Pricing</span>
+          <h2>Clear plans with a strong upgrade path</h2>
+          <p>The pricing cards use a simple comparison pattern so users can evaluate value quickly. One highlighted plan acts as the visual anchor.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Basic</h3>
+            <p>Good for individual learners getting started.</p>
+            <div class="price">₹0</div>
+            <ul>
+              <li>1 study workspace</li>
+              <li>AI daily plan</li>
+              <li>Basic analytics</li>
+              <li>Email support</li>
+            </ul>
+            <a class="btn btn-secondary" href="#cta">Get Started</a>
+          </article>
+          <article class="pricing-card featured">
+            <span class="eyebrow" style="margin-bottom:var(--space-4);">Most Popular</span>
+            <h3>Pro</h3>
+            <p>For students who want deeper coaching and better insights.</p>
+            <div class="price">₹499<span style="font-size:var(--text-sm);font-family:var(--font-body);font-weight:500;"> / month</span></div>
+            <ul>
+              <li>Unlimited study plans</li>
+              <li>Mock tests and revision mode</li>
+              <li>Advanced progress analytics</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn btn-primary" href="#cta">Try Free</a>
+          </article>
+          <article class="pricing-card">
+            <h3>Enterprise</h3>
+            <p>For coaching centers and learning communities.</p>
+            <div class="price">Custom</div>
+            <ul>
+              <li>Team dashboards</li>
+              <li>Admin insights</li>
+              <li>Custom onboarding</li>
+              <li>Dedicated account support</li>
+            </ul>
+            <a class="btn btn-secondary" href="#cta">Contact Sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="eyebrow">Call to Action</span>
+            <h2>Start your free trial today</h2>
+            <p>Built to show strong hierarchy, modern spacing, clear pricing decisions, and a conversion-focused end section.</p>
+          </div>
+          <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:flex-start;align-items:center;">
+            <a class="btn btn-primary" href="#hero">Sign Up</a>
+            <a class="btn btn-secondary" href="mailto:hello@neuroflow.design">Contact Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand" style="margin-bottom:var(--space-4);">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="5" y="5" width="38" height="38" rx="14" stroke="currentColor" stroke-width="3"></rect>
+            <path d="M16 30V18l8 8 8-8v12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>NeuroFlow</span>
+        </div>
+        <p>A concept landing page created for the Weboin UI/UX design task.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a>
+          <a href="#" aria-label="Dribbble"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 3c2.5 3 5 7 6 18M21 9c-5 0-10 1-15 5M4 19c4-3 9-5 16-4"></path></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#features">Features</a>
+        <a href="#showcase">Preview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#cta">Get Started</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Design system</a>
+        <a href="#">Prototype</a>
+        <a href="#">Case study</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>hello@neuroflow.design</p>
+        <p>+91 98765 43210</p>
+        <p>Coimbatore, Tamil Nadu</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const renderIcon = () => {
+        toggle.innerHTML = theme === 'dark'
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      };
+      renderIcon();
+      toggle.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        renderIcon();
+      });
+    })();
+  </script>
+</body>
+</html>
